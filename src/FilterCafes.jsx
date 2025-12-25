@@ -1,17 +1,45 @@
 import React from 'react'
 
-export default class FilterCafes extends React.Component {
-  constructor(props) {
-    super(props)
+const subways = [
+  {
+    name: 'Арбатская',
+    code: 'Arbat',
+  },
+  {
+    name: 'Александровский сад',
+    code: 'Alexanders Garden',
+  },
+  {
+    name: 'Московская',
+    code: 'Moscow',
+  },
+  {
+    name: 'Парк Культуры',
+    code: 'Culture',
+  },
+  {
+    name: 'Театральная',
+    code: 'Theater',
+  },
+]
+
+const FilterCafes = ({ value, onChange }) => {
+  const handleChange = (e) => {
+    onChange(e.target.value)
   }
 
-  render() {
-    return (
-      <div className='controls'>
-        <select name='subway' id='subway'>
-          <option value='All'>Все</option>
-        </select>
-      </div>
-    )
-  }
+  return (
+    <div className='controls'>
+      <select name='subway' id='subway' value={value} onChange={handleChange}>
+        <option value='All'>Все</option>
+        {subways.map((option) => (
+          <option key={option.code} value={option.code}>
+            {option.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
 }
+
+export default FilterCafes
